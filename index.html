@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OS Control Center: FCFS Visualizer</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>FCFS_SCHEDULER <span>v1.0.0</span></h1>
+            <p class="subtitle">CPU Execution visualizer and metrics analyzer</p>
+        </header>
+
+        <main class="grid-layout">
+            <section class="panel input-panel">
+                <div class="panel-header">
+                    <h2>> PROCESS_INPUT</h2>
+                    <div class="actions">
+                        <button id="load-sample-btn" class="btn secondary">Load Sample Data</button>
+                        <button id="add-process-btn" class="btn outline">+ Add Row</button>
+                    </div>
+                </div>
+                
+                <div class="table-container">
+                    <table id="process-table">
+                        <thead>
+                            <tr>
+                                <th>Process ID</th>
+                                <th>Arrival Time</th>
+                                <th>Burst Time</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="process-tbody">
+                            <!-- Process rows go here dynamically -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="run-container">
+                    <button id="run-simulation-btn" class="btn primary glowing-btn">EXECUTE_SIMULATION()</button>
+                </div>
+            </section>
+
+            <section class="panel output-panel">
+                <h2>> KERNEL_METRICS</h2>
+                <div class="metrics-dashboard">
+                    <div class="kpi-card" id="wt-card" title="Click to view details">
+                        <div class="kpi-title">Average Waiting Time</div>
+                        <div class="kpi-value" id="avg-wt">0.00<span>ms</span></div>
+                    </div>
+                    <div class="kpi-card" id="tat-card" title="Click to view details">
+                        <div class="kpi-title">Average Turnaround Time</div>
+                        <div class="kpi-value" id="avg-tat">0.00<span>ms</span></div>
+                    </div>
+                    <div class="kpi-card">
+                        <div class="kpi-title">CPU Utilization</div>
+                        <div class="kpi-value" id="cpu-util">0.00<span>%</span></div>
+                    </div>
+                </div>
+
+                <h2 class="mt-2">> GANTT_TIMELINE</h2>
+                <div class="gantt-container" id="gantt-container">
+                    <!-- Gantt blocks will be injected here -->
+                    <div class="placeholder-text">Awaiting Execution...</div>
+                </div>
+
+                <div class="legend">
+                    <div class="legend-item"><span class="color-box executing"></span> Executing</div>
+                    <div class="legend-item"><span class="color-box idle"></span> Idle</div>
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Details Modal -->
+    <div id="details-modal" class="modal-overlay hidden">
+        <div class="modal-content panel">
+            <div class="panel-header">
+                <h2 id="modal-title">> CALCULATION_DETAILS</h2>
+                <button id="close-modal-btn" class="btn-remove">X</button>
+            </div>
+            <div class="modal-body" id="modal-body">
+                <!-- Dynamic calculation details injected here -->
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
